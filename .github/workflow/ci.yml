@@ -1,0 +1,27 @@
+name: Requirement Check
+on: [push]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        # This part connects your GitHub Secrets to your Next.js Build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.https://rnvutjasdvbfvwwekbzp.supabase.co }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJudnV0amFzZHZiZnZ3d2VrYnpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NDc2MjEsImV4cCI6MjA5MTEyMzYyMX0.Q0a0phxuVA4ky7inb5gShDVVMNghXU-2T4NfXIoAe4g }}
+        run: npm run build
